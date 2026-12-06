@@ -35,7 +35,7 @@ lint = [
 ]
 
 [tool.ty.environment]
-python-version = "3.9"
+python-version = "3.11"
 
 [tool.ty.src]
 include = ["variform"]
