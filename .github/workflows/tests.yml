@@ -24,7 +24,7 @@ jobs:
           python -m pip install uv
           uv venv
           source .venv/bin/activate
-          uv pip install pytest pytest-cov coveralls ruff "ty>=1.1,<2"
+          uv pip install pytest pytest-cov coveralls ruff "ty>=1.1,<2" quartodoc
           uv pip install -r requirements.txt
           uv pip install .
       - name: Run linting script and unit tests
@@ -35,6 +35,7 @@ jobs:
       - uses: quarto-dev/quarto-actions/setup@v2
       - name: Build docs
         run: |
+          source .venv/bin/activate
           ./build-docs.sh
       - name: Publish coverage to Coveralls
         uses: coverallsapp/github-action@v2.2.3
