@@ -1,19 +1,11 @@
 #!/bin/bash
-set -o errexit
+set -euo pipefail
 
+PYTHON="${PYTHON:-python3}"
+PYTHON_EXE="$("${PYTHON}" -c 'import sys; print(sys.executable)')"
 
-# disabling several categories of errors due to false positives in pylint,
-# see these issues:
-# - https://bitbucket.org/logilab/pylint/issues/701/false-positives-with-not-an-iterable-and
-# - https://bitbucket.org/logilab/pylint/issues/58
+"${PYTHON_EXE}" -m ruff check variform/ tests/
+echo "Passes ruff check"
 
-find variform/ -name '*.py' \
-  | xargs pylint \
-  --errors-only \
-  --disable=unsubscriptable-object,not-an-iterable,no-member,invalid-unary-operand-type \
-&& \
-echo 'Passes pylint check' \
-&& \
-ruff check variform/ \
-&& \
-echo "Passes ruff check" 
+"${PYTHON_EXE}" -m ty check --error-on-warning --python "${PYTHON_EXE}" variform
+echo "Passes ty check"
