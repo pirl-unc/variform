@@ -1,6 +1,7 @@
-from .common import eq_ 
-from variform.cli import main
 import pytest
+
+from variform.cli import main
+
 
 def test_version():
     with pytest.raises(SystemExit) as pytest_wrapped_e:

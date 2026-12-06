@@ -27,3 +27,19 @@ packages = ["variform"]
 
 [project.scripts]
 variform = "variform.cli:main"
+
+[dependency-groups]
+lint = [
+    "ruff",
+    "ty>=1.1,<2",
+]
+
+[tool.ty.environment]
+python-version = "3.11"
+
+[tool.ty.src]
+include = ["variform"]
+
+[tool.ty.rules]
+unused-ignore-comment = "error"
+unused-type-ignore-comment = "error"

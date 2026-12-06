@@ -59,10 +59,10 @@ try:
 
 except ImportError:
     # only added in Python 3.2
-    from tempfile import mkdtemp
     from shutil import rmtree
+    from tempfile import mkdtemp
 
-    class TemporaryDirectory(object):
+    class TemporaryDirectory:
         def __init__(self):
             self.name = mkdtemp()
 
@@ -83,13 +83,13 @@ class assert_raises:
         pass
 
     def to_string(self):
-        return " or ".join(["%s" % e for e in self.exception_types])
+        return " or ".join([f"{e}" for e in self.exception_types])
 
     def __exit__(self, type, value, traceback):
         if type is None:
-            raise AssertionError("Expected exception %s not raised" % self.to_string())
+            raise AssertionError(f"Expected exception {self.to_string()} not raised")
         if type not in self.exception_types:
-            raise AssertionError("Expected exception %s, got %s" % (self.to_string(), type))
+            raise AssertionError(f"Expected exception {self.to_string()}, got {type}")
         return True
 
 def raises(*exception_types):

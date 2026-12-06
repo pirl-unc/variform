@@ -10,9 +10,10 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import argh 
+import argh
 
-from .version import version_string 
+from .version import version_string
+
 
 def main(argv=None):
     if isinstance(argv, str):
