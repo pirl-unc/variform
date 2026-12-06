@@ -38,4 +38,5 @@ jobs:
           source .venv/bin/activate
           ./build-docs.sh
       - name: Publish coverage to Coveralls
+        continue-on-error: true
         uses: coverallsapp/github-action@v2.2.3
